@@ -1,0 +1,13 @@
+{
+  "name": "UnityUtils.WebView.Gree",
+  "rootNamespace": "UnityUtils.WebView.Gree",
+  "references": ["UnityUtils.WebView", "UnityUtils.WebView.Unity", "unity-webview", "UnityEngine.UI"],
+  "includePlatforms": ["Editor", "macOSStandalone", "iOS"],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_GREE", "UNITY_UTILS_UGUI"],
+  "versionDefines": [
+    { "name": "net.gree.unity-webview", "expression": "1.0", "define": "UNITY_UTILS_GREE" },
+    { "name": "com.unity.ugui", "expression": "1.0", "define": "UNITY_UTILS_UGUI" }
+  ],
+  "noEngineReferences": false
+}

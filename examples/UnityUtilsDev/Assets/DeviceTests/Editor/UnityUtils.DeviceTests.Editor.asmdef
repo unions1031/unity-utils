@@ -1,0 +1,12 @@
+{
+  "name": "UnityUtils.DeviceTests.Editor",
+  "rootNamespace": "UnityUtils.DeviceTests.Editor",
+  "references": [
+    "UnityUtils.DeviceTests", "UnityUtils.WebView", "UnityUtils.WebView.Unity", "UnityUtils.WebView.Uwb", "UnityUtils.WebView.Tlab",
+    "VoltstroStudios.UnityWebBrowser", "VoltstroStudios.UnityWebBrowser.Communication.Pipes", "TLab.WebView.Runtime",
+    "Unity.XR.Interaction.Toolkit", "Unity.XR.Management", "Unity.XR.Management.Editor", "Unity.XR.OpenXR", "Unity.XR.OpenXR.Editor", "Unity.XR.OpenXR.Features.MetaQuestSupport",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

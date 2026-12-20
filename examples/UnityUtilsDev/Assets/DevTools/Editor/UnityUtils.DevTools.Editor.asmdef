@@ -1,0 +1,7 @@
+{
+  "name": "UnityUtils.DevTools.Editor",
+  "rootNamespace": "UnityUtils.DevTools.Editor",
+  "references": ["UnityUtils.WebView", "UnityUtils.WebView.Unity", "UnityUtils.Voice", "UnityUtils.Voice.Unity", "UnityUtils.Voice.Editor", "Unity.XR.Interaction.Toolkit", "UnityEngine.UI"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}

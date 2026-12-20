@@ -1,0 +1,119 @@
+{
+  "name": "voice-model-ko",
+  "version": "2026.12.02",
+  "sources": [
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-korean-2024-06-16.tar.bz2",
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+    "licenses/Apache-2.0.txt: https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "licenses/silero-vad-LICENSE.txt: https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE",
+    "licenses/supertonic-3-LICENSE.txt: https://huggingface.co/Supertone/supertonic-3/raw/main/LICENSE",
+    "licenses/supertonic-sample-code-LICENSE.txt: Supertonic 3 압축본 안의 LICENSE"
+  ],
+  "files": [
+    {
+      "from": "sherpa-onnx-streaming-zipformer-korean-2024-06-16/encoder-epoch-99-avg-1.int8.onnx",
+      "to": "stt/encoder-epoch-99-avg-1.int8.onnx",
+      "source_sha256": "8d0b1aa24fbedd4e3948564ab7facd151b8ce9b0c48fc987c541de2de3af5697"
+    },
+    {
+      "from": "sherpa-onnx-streaming-zipformer-korean-2024-06-16/decoder-epoch-99-avg-1.int8.onnx",
+      "to": "stt/decoder-epoch-99-avg-1.int8.onnx",
+      "source_sha256": "68ea197936aabd249f38b53a87c775422bca64428ad4427d0e6e8092593e71fb"
+    },
+    {
+      "from": "sherpa-onnx-streaming-zipformer-korean-2024-06-16/joiner-epoch-99-avg-1.int8.onnx",
+      "to": "stt/joiner-epoch-99-avg-1.int8.onnx",
+      "source_sha256": "128b80a66a1f718488af8560f9d15895109b99ff3e573f0a0130e03774ef1ced"
+    },
+    {
+      "from": "sherpa-onnx-streaming-zipformer-korean-2024-06-16/tokens.txt",
+      "to": "stt/tokens.txt",
+      "source_sha256": "016bdf0965029263b7ad01b742366ee542ef0bef38261510e8176ff6f2e9e668"
+    },
+    {
+      "from": "silero_vad.onnx",
+      "to": "vad/silero_vad.onnx",
+      "source_sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/duration_predictor.int8.onnx",
+      "to": "tts/duration_predictor.int8.onnx",
+      "source_sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/text_encoder.int8.onnx",
+      "to": "tts/text_encoder.int8.onnx",
+      "source_sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/vector_estimator.int8.onnx",
+      "to": "tts/vector_estimator.int8.onnx",
+      "source_sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/vocoder.int8.onnx",
+      "to": "tts/vocoder.int8.onnx",
+      "source_sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/tts.json",
+      "to": "tts/tts.json",
+      "source_sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/unicode_indexer.bin",
+      "to": "tts/unicode_indexer.bin",
+      "source_sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30"
+    },
+    {
+      "from": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11/voice.bin",
+      "to": "tts/voice.bin",
+      "source_sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8"
+    },
+    {
+      "from": "licenses/Apache-2.0.txt",
+      "to": "licenses/zipformer-korean-Apache-2.0.txt"
+    },
+    {
+      "from": "licenses/silero-vad-LICENSE.txt",
+      "to": "licenses/silero-vad-LICENSE.txt"
+    },
+    {
+      "from": "licenses/supertonic-3-LICENSE.txt",
+      "to": "licenses/supertonic-3-OpenRAIL-M.txt"
+    },
+    {
+      "from": "licenses/supertonic-sample-code-LICENSE.txt",
+      "to": "licenses/supertonic-sample-code-MIT.txt"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Zipformer 한국어 스트리밍 STT(sherpa-onnx-streaming-zipformer-korean-2024-06-16)",
+      "license": "Apache-2.0",
+      "file": "licenses/zipformer-korean-Apache-2.0.txt",
+      "source": "https://huggingface.co/k2-fsa/sherpa-onnx-streaming-zipformer-korean-2024-06-16",
+      "notice": "KsponSpeech(NIA AI Hub) 데이터로 학습한 모델입니다."
+    },
+    {
+      "name": "Silero VAD v4(silero_vad.onnx)",
+      "license": "MIT",
+      "file": "licenses/silero-vad-LICENSE.txt",
+      "source": "https://github.com/snakers4/silero-vad"
+    },
+    {
+      "name": "Supertonic 3 모델 가중치(sherpa-onnx-supertonic-3-tts-int8-2026-05-11)",
+      "license": "OpenRAIL-M",
+      "file": "licenses/supertonic-3-OpenRAIL-M.txt",
+      "source": "https://huggingface.co/Supertone/supertonic-3",
+      "notice": "BigScience Open RAIL-M입니다. 부속서 A의 사용 제한을 최종 사용자에게 전하고, 합성 음성이 AI로 만든 것임을 알려야 합니다. 원 저장소는 개발·지원이 끝난(archived) 상태입니다."
+    },
+    {
+      "name": "Supertonic 예제 코드",
+      "license": "MIT",
+      "file": "licenses/supertonic-sample-code-MIT.txt",
+      "source": "https://github.com/supertone-oss-archive/supertonic"
+    }
+  ]
+}

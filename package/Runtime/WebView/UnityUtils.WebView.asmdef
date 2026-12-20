@@ -1,0 +1,7 @@
+{
+  "name": "UnityUtils.WebView",
+  "rootNamespace": "UnityUtils.WebView",
+  "references": ["UnityUtils.Bridge", "Unity.Newtonsoft.Json"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

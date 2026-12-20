@@ -1,0 +1,22 @@
+{
+  "name": "UnityUtils.DevTests.PlayMode.Apple",
+  "rootNamespace": "UnityUtils.DevTests",
+  "references": [
+    "UnityUtils.Bridge",
+    "UnityUtils.WebView",
+    "UnityUtils.WebView.Unity",
+    "UnityUtils.WebView.Gree",
+    "unity-webview",
+    "UnityEngine.UI",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": ["Editor", "macOSStandalone", "iOS"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS", "UNITY_UTILS_GREE"],
+  "versionDefines": [
+    { "name": "net.gree.unity-webview", "expression": "1.0", "define": "UNITY_UTILS_GREE" }
+  ]
+}

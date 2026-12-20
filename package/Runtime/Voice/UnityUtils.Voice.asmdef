@@ -1,0 +1,7 @@
+{
+  "name": "UnityUtils.Voice",
+  "rootNamespace": "UnityUtils.Voice",
+  "references": ["Unity.Newtonsoft.Json"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

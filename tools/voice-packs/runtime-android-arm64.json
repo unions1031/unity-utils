@@ -1,0 +1,49 @@
+{
+  "name": "voice-runtime-android-arm64",
+  "version": "2.0.3",
+  "sources": [
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-v2.0.3-android.tar.bz2 (압축을 sherpa-onnx-v2.0.3-android/에 풀고 jniLibs/arm64-v8a/만 씀)",
+    "licenses/sherpa-onnx-LICENSE.txt: https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.3/LICENSE",
+    "licenses/onnxruntime-LICENSE.txt, onnxruntime-ThirdPartyNotices.txt: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.managed/1.28.0/microsoft.ml.onnxruntime.managed.1.28.0.nupkg 안의 LICENSE.txt, ThirdPartyNotices.txt"
+  ],
+  "files": [
+    {
+      "from": "sherpa-onnx-v2.0.3-android/jniLibs/arm64-v8a/libsherpa-onnx-c-api.so",
+      "to": "libsherpa-onnx-c-api.so",
+      "source_sha256": "109347a4e3a0934cdbecfe1a09d0b524e74fb42039c1a57c74af43f4b26fafc1"
+    },
+    {
+      "from": "sherpa-onnx-v2.0.3-android/jniLibs/arm64-v8a/libonnxruntime.so",
+      "to": "libonnxruntime.so",
+      "source_sha256": "33847ad43bffe204699fd4a27f7f3603452a8cdaf2f9a44983a0bc31ffcf2da1"
+    },
+    {
+      "from": "licenses/sherpa-onnx-LICENSE.txt",
+      "to": "licenses/sherpa-onnx-Apache-2.0.txt"
+    },
+    {
+      "from": "licenses/onnxruntime-LICENSE.txt",
+      "to": "licenses/onnxruntime-MIT.txt"
+    },
+    {
+      "from": "licenses/onnxruntime-ThirdPartyNotices.txt",
+      "to": "licenses/onnxruntime-ThirdPartyNotices.txt"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "sherpa-onnx v2.0.3 공식 공유 라이브러리",
+      "license": "Apache-2.0",
+      "file": "licenses/sherpa-onnx-Apache-2.0.txt",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.3",
+      "notice": "espeak-ng·piper-phonemize(GPL)가 빠진 v2.0 이후 빌드입니다. 라이브러리 안에 정적으로 들어간 다른 오픈소스의 목록은 upstream 저장소를 봅니다."
+    },
+    {
+      "name": "ONNX Runtime 1.28.2(sherpa-onnx 배포물에 포함)",
+      "license": "MIT",
+      "file": "licenses/onnxruntime-MIT.txt",
+      "source": "https://onnxruntime.ai",
+      "notice": "고지 파일은 NuGet Microsoft.ML.OnnxRuntime.Managed 1.28.0 패키지의 LICENSE.txt·ThirdPartyNotices.txt입니다."
+    }
+  ]
+}

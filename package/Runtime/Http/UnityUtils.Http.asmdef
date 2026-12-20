@@ -1,0 +1,7 @@
+{
+  "name": "UnityUtils.Http",
+  "rootNamespace": "UnityUtils.Http",
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

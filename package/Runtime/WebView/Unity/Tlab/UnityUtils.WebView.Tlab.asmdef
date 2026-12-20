@@ -1,0 +1,13 @@
+{
+  "name": "UnityUtils.WebView.Tlab",
+  "rootNamespace": "UnityUtils.WebView.Tlab",
+  "references": ["UnityUtils.WebView", "UnityUtils.WebView.Unity", "TLab.WebView.Runtime", "UnityEngine.UI"],
+  "includePlatforms": ["Editor", "Android"],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_TLAB", "UNITY_UTILS_UGUI"],
+  "versionDefines": [
+    { "name": "com.tlabaltoh.webview", "expression": "1.0", "define": "UNITY_UTILS_TLAB" },
+    { "name": "com.unity.ugui", "expression": "1.0", "define": "UNITY_UTILS_UGUI" }
+  ],
+  "noEngineReferences": false
+}

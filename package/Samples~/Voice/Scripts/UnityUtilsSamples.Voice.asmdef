@@ -1,0 +1,19 @@
+{
+  "name": "UnityUtilsSamples.Voice",
+  "rootNamespace": "UnityUtilsSamples.Voice",
+  "references": [
+    "UnityUtils.Voice",
+    "UnityUtils.Voice.Unity",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.XR.Management"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_SAMPLE_UGUI"],
+  "versionDefines": [
+    { "name": "com.unity.ugui", "expression": "1.0", "define": "UNITY_UTILS_SAMPLE_UGUI" },
+    { "name": "com.unity.inputsystem", "expression": "1.0", "define": "UNITY_UTILS_SAMPLE_INPUTSYSTEM" },
+    { "name": "com.unity.xr.management", "expression": "4.0", "define": "UNITY_UTILS_SAMPLE_XR" }
+  ],
+  "noEngineReferences": false
+}

@@ -1,0 +1,8 @@
+{
+  "name": "UnityUtilsSamples.WebViewBridge.Editor",
+  "rootNamespace": "UnityUtilsSamples.WebViewBridge.Editor",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

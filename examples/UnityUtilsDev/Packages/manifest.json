@@ -1,0 +1,33 @@
+{
+  "scopedRegistries": [
+    {
+      "name": "VoltUPR",
+      "url": "https://upr.voltstro.dev",
+      "scopes": [
+        "dev.voltstro",
+        "org.nuget",
+        "com.cysharp.unitask"
+      ]
+    }
+  ],
+  "dependencies": {
+    "com.unions1031.unity-utils": "file:../../../package",
+    "com.tlabaltoh.vkeyborad": "https://github.com/TLabAltoh/TLabVKeyborad.git#upm",
+    "com.tlabaltoh.webview": "https://github.com/TLabAltoh/TLabWebView.git#upm",
+    "com.unity.inputsystem": "1.20.1",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.unitywebrequestwww": "1.0.0",
+    "com.unity.test-framework": "1.6.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.xr.interaction.toolkit": "3.7.0",
+    "com.unity.xr.openxr": "1.19.0",
+    "dev.voltstro.unitywebbrowser": "2.2.8",
+    "dev.voltstro.unitywebbrowser.communication.pipes": "2.2.0",
+    "dev.voltstro.unitywebbrowser.engine.cef": "2.2.8",
+    "dev.voltstro.unitywebbrowser.engine.cef.win.x64": "2.2.8"
+  },
+  "testables": [
+    "com.unions1031.unity-utils"
+  ]
+}

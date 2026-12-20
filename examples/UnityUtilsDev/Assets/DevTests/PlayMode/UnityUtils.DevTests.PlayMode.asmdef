@@ -1,0 +1,25 @@
+{
+  "name": "UnityUtils.DevTests.PlayMode",
+  "rootNamespace": "UnityUtils.DevTests",
+  "references": [
+    "UnityUtils.Bridge",
+    "UnityUtils.Http",
+    "UnityUtils.WebView",
+    "UnityUtils.WebView.Unity",
+    "UnityUtils.WebView.Uwb",
+    "UnityUtils.Voice",
+    "UnityUtils.Voice.Unity",
+    "UnityUtils.DeviceTests",
+    "VoltstroStudios.UnityWebBrowser",
+    "VoltstroStudios.UnityWebBrowser.Communication.Pipes",
+    "UnityEngine.UI",
+    "Unity.XR.Interaction.Toolkit",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

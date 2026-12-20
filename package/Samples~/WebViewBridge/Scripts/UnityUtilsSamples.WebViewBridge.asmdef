@@ -1,0 +1,22 @@
+{
+  "name": "UnityUtilsSamples.WebViewBridge",
+  "rootNamespace": "UnityUtilsSamples.WebViewBridge",
+  "references": [
+    "UnityUtils.Bridge",
+    "UnityUtils.Http",
+    "UnityUtils.WebView",
+    "UnityUtils.WebView.Unity",
+    "Unity.Newtonsoft.Json",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.XR.Management"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_SAMPLE_PHYSICS"],
+  "versionDefines": [
+    { "name": "com.unity.modules.physics", "expression": "1.0", "define": "UNITY_UTILS_SAMPLE_PHYSICS" },
+    { "name": "com.unity.inputsystem", "expression": "1.0", "define": "UNITY_UTILS_SAMPLE_INPUTSYSTEM" },
+    { "name": "com.unity.xr.management", "expression": "4.0", "define": "UNITY_UTILS_SAMPLE_XR" }
+  ],
+  "noEngineReferences": false
+}

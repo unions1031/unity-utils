@@ -1,0 +1,49 @@
+{
+  "name": "voice-runtime-osx-arm64",
+  "version": "2.0.3",
+  "sources": [
+    "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-v2.0.3-osx-arm64-shared-lib.tar.bz2 (lib/만 씀)",
+    "licenses/sherpa-onnx-LICENSE.txt: https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.3/LICENSE",
+    "licenses/onnxruntime-LICENSE.txt, onnxruntime-ThirdPartyNotices.txt: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.managed/1.28.0/microsoft.ml.onnxruntime.managed.1.28.0.nupkg 안의 LICENSE.txt, ThirdPartyNotices.txt"
+  ],
+  "files": [
+    {
+      "from": "sherpa-onnx-v2.0.3-osx-arm64-shared-lib/lib/libsherpa-onnx-c-api.dylib",
+      "to": "libsherpa-onnx-c-api.dylib",
+      "source_sha256": "449a179b2349906debfe7c56333a9fc05e67db32e5d184291b0df177281e6180"
+    },
+    {
+      "from": "sherpa-onnx-v2.0.3-osx-arm64-shared-lib/lib/libonnxruntime.dylib",
+      "to": "libonnxruntime.dylib",
+      "source_sha256": "3567d114f7299d559993e536d605a6f46d7bc9d2542004accc80ee9bf5457f0b"
+    },
+    {
+      "from": "licenses/sherpa-onnx-LICENSE.txt",
+      "to": "licenses/sherpa-onnx-Apache-2.0.txt"
+    },
+    {
+      "from": "licenses/onnxruntime-LICENSE.txt",
+      "to": "licenses/onnxruntime-MIT.txt"
+    },
+    {
+      "from": "licenses/onnxruntime-ThirdPartyNotices.txt",
+      "to": "licenses/onnxruntime-ThirdPartyNotices.txt"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "sherpa-onnx v2.0.3 공식 공유 라이브러리",
+      "license": "Apache-2.0",
+      "file": "licenses/sherpa-onnx-Apache-2.0.txt",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.3",
+      "notice": "espeak-ng·piper-phonemize(GPL)가 빠진 v2.0 이후 빌드입니다. 라이브러리 안에 정적으로 들어간 다른 오픈소스의 목록은 upstream 저장소를 봅니다."
+    },
+    {
+      "name": "ONNX Runtime 1.28.2(sherpa-onnx 배포물에 포함)",
+      "license": "MIT",
+      "file": "licenses/onnxruntime-MIT.txt",
+      "source": "https://onnxruntime.ai",
+      "notice": "고지 파일은 NuGet Microsoft.ML.OnnxRuntime.Managed 1.28.0 패키지의 LICENSE.txt·ThirdPartyNotices.txt입니다."
+    }
+  ]
+}

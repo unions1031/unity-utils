@@ -1,0 +1,33 @@
+{
+  "name": "com.unions1031.unity-utils",
+  "version": "0.2.4",
+  "displayName": "Unity Utils",
+  "description": "PC VR, PC 데스크톱, Quest용 범용 유틸(웹뷰, 브리지, HTTP, 음성).",
+  "unity": "6000.0",
+  "license": "MIT",
+  "author": {
+    "name": "unions1031",
+    "url": "https://github.com/unions1031"
+  },
+  "documentationUrl": "https://github.com/unions1031/unity-utils#readme",
+  "changelogUrl": "https://github.com/unions1031/unity-utils/blob/main/package/CHANGELOG.md",
+  "licensesUrl": "https://github.com/unions1031/unity-utils/blob/main/package/LICENSE.md",
+  "keywords": ["webview", "http", "bridge", "voice", "xr"],
+  "samples": [
+    {
+      "displayName": "WebView + Bridge",
+      "description": "웹뷰 패널과 Unity가 명령·이벤트·Http로 주고받는 데모. 데스크톱 장면과 XR 장면(PC VR·Quest 공용).",
+      "path": "Samples~/WebViewBridge"
+    },
+    {
+      "displayName": "Voice",
+      "description": "누르고 말하기(STT 중간·최종 결과)와 문장 재생(TTS) 데모. 음성 런타임 팩과 모델 팩을 먼저 설치합니다.",
+      "path": "Samples~/Voice"
+    }
+  ],
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

@@ -1,0 +1,31 @@
+# 빌드 산출물
+bin/
+obj/
+*.user
+# Unity 예제 프로젝트 생성물
+examples/*/[Ll]ibrary/
+examples/*/[Tt]emp/
+examples/*/[Ll]ogs/
+examples/*/[Uu]serSettings/
+examples/*/[Bb]uild*/
+# 공개 점검용 개인 금지어 목록(저장소에 넣지 않음)
+tools/forbidden.local.txt
+examples/*/*.csproj
+examples/*/*.sln
+examples/*/.vs/
+# XRI Starter Assets 등 패키지 샘플(장면 생성 스크립트가 가져옴, 저장소에 넣지 않음)
+examples/*/Assets/Samples/
+examples/*/Assets/Samples.meta
+# Android 빌드 중간 산출물
+examples/*/.utmp/
+# 음성 팩 설치물(용량이 커서 저장소에 넣지 않음)
+examples/*/Assets/UnityUtilsVoice/
+examples/*/Assets/UnityUtilsVoice.meta
+examples/*/Assets/StreamingAssets/
+examples/*/Assets/StreamingAssets.meta
+# 로컬 진단 스크립트(저장소에 넣지 않음)
+examples/*/Assets/DevTools/CorruptTransformProbe.cs
+examples/*/Assets/DevTools/CorruptTransformProbe.cs.meta
+# TextMesh Pro 기본 에셋(편집기가 가져옴, 저장소에 넣지 않음)
+examples/*/Assets/TextMesh Pro/
+examples/*/Assets/TextMesh Pro.meta

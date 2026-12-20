@@ -1,0 +1,7 @@
+{
+  "name": "UnityUtils.Voice.Unity",
+  "rootNamespace": "UnityUtils.Voice",
+  "references": ["UnityUtils.Voice"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

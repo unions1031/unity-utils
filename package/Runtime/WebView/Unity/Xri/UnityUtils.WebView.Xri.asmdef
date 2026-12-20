@@ -1,0 +1,12 @@
+{
+  "name": "UnityUtils.WebView.Xri",
+  "rootNamespace": "UnityUtils.WebView.Xri",
+  "references": ["UnityUtils.WebView.Unity", "Unity.XR.Interaction.Toolkit", "UnityEngine.UI"],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_XRI", "UNITY_UTILS_UGUI"],
+  "versionDefines": [
+    { "name": "com.unity.xr.interaction.toolkit", "expression": "3.0", "define": "UNITY_UTILS_XRI" },
+    { "name": "com.unity.ugui", "expression": "1.0", "define": "UNITY_UTILS_UGUI" }
+  ],
+  "noEngineReferences": false
+}

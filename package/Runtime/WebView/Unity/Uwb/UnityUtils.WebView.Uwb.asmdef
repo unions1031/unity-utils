@@ -1,0 +1,14 @@
+{
+  "name": "UnityUtils.WebView.Uwb",
+  "rootNamespace": "UnityUtils.WebView.Uwb",
+  "references": ["UnityUtils.WebView", "UnityUtils.WebView.Unity", "VoltstroStudios.UnityWebBrowser", "VoltstroStudios.UnityWebBrowser.Communication.Pipes", "UnityEngine.UI"],
+  "includePlatforms": ["Editor", "WindowsStandalone64"],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_UWB", "UNITY_UTILS_UGUI"],
+  "versionDefines": [
+    { "name": "dev.voltstro.unitywebbrowser", "expression": "2.2", "define": "UNITY_UTILS_UWB" },
+    { "name": "dev.voltstro.unitywebbrowser.communication.pipes", "expression": "2.0", "define": "UNITY_UTILS_UWB_PIPES" },
+    { "name": "com.unity.ugui", "expression": "1.0", "define": "UNITY_UTILS_UGUI" }
+  ],
+  "noEngineReferences": false
+}

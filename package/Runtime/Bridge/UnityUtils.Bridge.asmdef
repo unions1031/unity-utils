@@ -1,0 +1,7 @@
+{
+  "name": "UnityUtils.Bridge",
+  "rootNamespace": "UnityUtils.Bridge",
+  "references": ["Unity.Newtonsoft.Json"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

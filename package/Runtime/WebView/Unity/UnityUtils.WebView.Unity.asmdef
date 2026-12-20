@@ -1,0 +1,12 @@
+{
+  "name": "UnityUtils.WebView.Unity",
+  "rootNamespace": "UnityUtils.WebView",
+  "references": ["UnityUtils.WebView", "UnityUtils.Bridge", "UnityEngine.UI", "Unity.InputSystem"],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY_UTILS_UGUI"],
+  "versionDefines": [
+    { "name": "com.unity.ugui", "expression": "1.0", "define": "UNITY_UTILS_UGUI" },
+    { "name": "com.unity.inputsystem", "expression": "1.0", "define": "UNITY_UTILS_INPUT_SYSTEM" }
+  ],
+  "noEngineReferences": false
+}

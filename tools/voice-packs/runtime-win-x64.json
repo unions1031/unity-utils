@@ -1,0 +1,49 @@
+{
+  "name": "voice-runtime-win-x64",
+  "version": "2.0.3",
+  "sources": [
+    "https://api.nuget.org/v3-flatcontainer/org.k2fsa.sherpa.onnx.runtime.win-x64/2.0.3/org.k2fsa.sherpa.onnx.runtime.win-x64.2.0.3.nupkg (zip으로 풀어 org.k2fsa.sherpa.onnx.runtime.win-x64.2.0.3/에 둠. /MT 빌드라 VC++ 재배포 패키지가 필요 없음)",
+    "licenses/sherpa-onnx-LICENSE.txt: https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.3/LICENSE",
+    "licenses/onnxruntime-LICENSE.txt, onnxruntime-ThirdPartyNotices.txt: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.managed/1.28.0/microsoft.ml.onnxruntime.managed.1.28.0.nupkg 안의 LICENSE.txt, ThirdPartyNotices.txt"
+  ],
+  "files": [
+    {
+      "from": "org.k2fsa.sherpa.onnx.runtime.win-x64.2.0.3/runtimes/win-x64/native/sherpa-onnx-c-api.dll",
+      "to": "sherpa-onnx-c-api.dll",
+      "source_sha256": "7e68a48e07aec932f19193e9a6e11edf3b7de6ee80b5275c61ae2e1a59df99f6"
+    },
+    {
+      "from": "org.k2fsa.sherpa.onnx.runtime.win-x64.2.0.3/runtimes/win-x64/native/onnxruntime.dll",
+      "to": "onnxruntime.dll",
+      "source_sha256": "7f66f939a881baf4f46a2216496798edf4a1429878b646d12674aa62f27d8a25"
+    },
+    {
+      "from": "licenses/sherpa-onnx-LICENSE.txt",
+      "to": "licenses/sherpa-onnx-Apache-2.0.txt"
+    },
+    {
+      "from": "licenses/onnxruntime-LICENSE.txt",
+      "to": "licenses/onnxruntime-MIT.txt"
+    },
+    {
+      "from": "licenses/onnxruntime-ThirdPartyNotices.txt",
+      "to": "licenses/onnxruntime-ThirdPartyNotices.txt"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "sherpa-onnx v2.0.3 공식 공유 라이브러리",
+      "license": "Apache-2.0",
+      "file": "licenses/sherpa-onnx-Apache-2.0.txt",
+      "source": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.3",
+      "notice": "espeak-ng·piper-phonemize(GPL)가 빠진 v2.0 이후 빌드입니다. 라이브러리 안에 정적으로 들어간 다른 오픈소스의 목록은 upstream 저장소를 봅니다."
+    },
+    {
+      "name": "ONNX Runtime 1.28.2(sherpa-onnx 배포물에 포함)",
+      "license": "MIT",
+      "file": "licenses/onnxruntime-MIT.txt",
+      "source": "https://onnxruntime.ai",
+      "notice": "고지 파일은 NuGet Microsoft.ML.OnnxRuntime.Managed 1.28.0 패키지의 LICENSE.txt·ThirdPartyNotices.txt입니다."
+    }
+  ]
+}

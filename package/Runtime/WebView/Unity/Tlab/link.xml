@@ -1,0 +1,4 @@
+<!-- TLab 어댑터가 리플렉션으로 쓰는 TLab 필드·UnityEvent 생성자가 IL2CPP 코드 제거로 빠지지 않게 보존 -->
+<linker>
+  <assembly fullname="TLab.WebView.Runtime" preserve="all"/>
+</linker>

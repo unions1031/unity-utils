@@ -1,0 +1,6 @@
+{
+  "name": "UnityUtils.DeviceTests",
+  "rootNamespace": "UnityUtils.DeviceTests",
+  "references": ["UnityUtils.Http", "UnityUtils.Bridge", "UnityUtils.WebView", "UnityUtils.WebView.Unity", "UnityEngine.UI", "Unity.XR.Management"],
+  "autoReferenced": false
+}

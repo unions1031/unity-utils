@@ -1,0 +1,8 @@
+<!-- IL2CPP 코드 줄이기가 Newtonsoft 리플렉션으로만 쓰는 매니페스트 형식의 속성 접근자를 지우지 않게 보존합니다. -->
+<linker>
+  <assembly fullname="UnityUtils.Voice">
+    <type fullname="UnityUtils.Voice.PackManifest" preserve="all" />
+    <type fullname="UnityUtils.Voice.PackFile" preserve="all" />
+    <type fullname="UnityUtils.Voice.PackLicense" preserve="all" />
+  </assembly>
+</linker>

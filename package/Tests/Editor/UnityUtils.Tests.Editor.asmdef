@@ -1,0 +1,10 @@
+{
+  "name": "UnityUtils.Tests.Editor",
+  "rootNamespace": "UnityUtils.Tests",
+  "references": ["UnityUtils.Http", "UnityUtils.Bridge", "UnityUtils.WebView", "UnityUtils.Voice", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

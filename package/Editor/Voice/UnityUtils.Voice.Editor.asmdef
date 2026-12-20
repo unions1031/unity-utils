@@ -1,0 +1,8 @@
+{
+  "name": "UnityUtils.Voice.Editor",
+  "rootNamespace": "UnityUtils.Voice.Editor",
+  "references": ["UnityUtils.Voice", "UnityUtils.Voice.Unity"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}
