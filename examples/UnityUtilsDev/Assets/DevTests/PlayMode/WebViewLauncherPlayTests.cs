@@ -957,6 +957,88 @@ namespace UnityUtils.DevTests
         }
 
         [UnityTest]
+        public IEnumerator ScreenLauncherImageInsetPlacesTheVisiblePartAndShrinksTheHitArea()
+        {
+            var launcher = WebViewLauncher.CreateScreen();
+            _root = launcher.gameObject;
+            launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
+            launcher.ScreenLauncherImage = NewSprite();
+            launcher.ScreenLauncherSize = new Vector2(156f, 156f);
+            launcher.ScreenLauncherImageInset = 36f;
+            var area = (RectTransform)_root.transform.Find("Panel");
+            var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
+            var rect = (RectTransform)button.transform;
+            var image = button.GetComponent<Image>();
+            yield return null;
+            AssumeRoom(900f, 400f);
+            var canvas = ((RectTransform)_root.transform).rect.size;
+            var scale = _root.GetComponent<Canvas>().scaleFactor;
+
+            // 보이는 버튼(84)이 화면 끝에서 28이고, 그림 사각형(156)은 여백 36만큼 바깥이라 화면 밖으로 8 나갑니다.
+            Assert.That(launcher.ScreenLauncherGap, Is.EqualTo(new Vector2(28f, 28f)));
+            AssertNear2(rect.anchoredPosition, new Vector2(8f, -8f));
+            Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(156f, 156f)));
+            Assert.That(image.raycastPadding, Is.EqualTo(new Vector4(36f, 36f, 36f, 36f)), "투명 여백은 클릭과 끌기를 받지 않습니다.");
+            AssertNear2(area.anchoredPosition, new Vector2(-28f, 28f), "패널 자리는 여백과 무관합니다.");
+
+            // 왼쪽으로 100, 위로 50 끌면 보이는 버튼의 간격이 그만큼 바뀝니다.
+            var pointer = Drag(button, new Vector2(500f, 300f), new Vector2(-100f, 50f) * scale);
+            AssertNear2(launcher.ScreenLauncherGap, new Vector2(128f, 78f));
+            AssertNear2(rect.anchoredPosition, new Vector2(-92f, 42f));
+
+            // 화면 밖으로 끌면 보이는 버튼이 화면 끝에 닿는 데서 멈춥니다(그림 사각형은 36 나감).
+            pointer.position += new Vector2(5000f, -5000f) * scale;
+            Send(button, ExecuteEvents.dragHandler, pointer);
+            AssertNear2(launcher.ScreenLauncherGap, Vector2.zero);
+            AssertNear2(rect.anchoredPosition, new Vector2(36f, -36f));
+            pointer.position += new Vector2(-20000f, 20000f) * scale;
+            Send(button, ExecuteEvents.dragHandler, pointer);
+            AssertNear2(launcher.ScreenLauncherGap, new Vector2(canvas.x - 84f, canvas.y - 84f));
+            Send(button, ExecuteEvents.pointerUpHandler, pointer);
+            Send(button, ExecuteEvents.endDragHandler, pointer);
+
+            // 여백을 0으로 되돌리면 그림 사각형 전체가 버튼입니다.
+            launcher.ScreenLauncherGap = new Vector2(28f, 28f);
+            launcher.ScreenLauncherImageInset = 0f;
+            AssertNear2(rect.anchoredPosition, new Vector2(-28f, 28f));
+            Assert.That(image.raycastPadding, Is.EqualTo(Vector4.zero));
+
+            // 그림을 비우면 여백을 쓰지 않습니다(글자 버튼).
+            launcher.ScreenLauncherImageInset = 36f;
+            Assert.That(image.raycastPadding, Is.EqualTo(new Vector4(36f, 36f, 36f, 36f)));
+            launcher.ScreenLauncherImage = null;
+            AssertNear2(rect.anchoredPosition, new Vector2(-28f, 28f));
+            Assert.That(image.raycastPadding, Is.EqualTo(Vector4.zero));
+        }
+
+        [UnityTest]
+        public IEnumerator ScreenLauncherImageInsetAddsToThePaddingTheSceneAlreadyHad()
+        {
+            var launcher = WebViewLauncher.CreateScreen();
+            _root = launcher.gameObject;
+            launcher.Panel.OpenOnStart = false;
+            var image = _root.transform.Find("Launcher Button").GetComponent<Image>();
+            // 장면에서 누르는 영역을 넓혀 둔 버튼(음수 여백)입니다.
+            var scene = new Vector4(-4f, -6f, -4f, -6f);
+            image.raycastPadding = scene;
+            yield return null;
+
+            launcher.ScreenLauncherImage = NewSprite();
+            launcher.ScreenLauncherSize = new Vector2(156f, 156f);
+            Assert.That(image.raycastPadding, Is.EqualTo(scene), "여백을 넣지 않으면 장면의 값을 건드리지 않습니다.");
+
+            launcher.ScreenLauncherImageInset = 36f;
+            Assert.That(image.raycastPadding, Is.EqualTo(new Vector4(32f, 30f, 32f, 30f)));
+            launcher.ScreenLauncherImageInset = 0f;
+            Assert.That(image.raycastPadding, Is.EqualTo(scene));
+
+            launcher.ScreenLauncherImageInset = 36f;
+            launcher.ScreenLauncherImage = null;
+            Assert.That(image.raycastPadding, Is.EqualTo(scene), "글자 버튼으로 돌아가면 장면의 값입니다.");
+        }
+
+        [UnityTest]
         public IEnumerator WorldLauncherAndRecallImagesApplyAfterAwake()
         {
             var launcher = CreateWorld();

@@ -148,5 +148,38 @@ namespace UnityUtils.Tests.WebView
             Assert.That(ScreenLauncherLayout.DraggedGap(200f, 100f, 0f, true), Is.EqualTo(100f));
             Assert.That(ScreenLauncherLayout.DraggedGap(200f, 100f, float.NaN, true), Is.EqualTo(100f));
         }
+
+        [Test]
+        public void ImageInsetLeavesTheVisiblePartOfTheButton()
+        {
+            // 156짜리 그림의 둘레 36이 그림자·투명 여백이면 보이는 버튼은 84입니다.
+            Assert.That(ScreenLauncherLayout.VisibleSize(156f, 36f), Is.EqualTo(84f));
+            Assert.That(ScreenLauncherLayout.VisibleSize(180f, 0f), Is.EqualTo(180f));
+        }
+
+        [Test]
+        public void ImageInsetIsKeptBetweenZeroAndHalfTheButton()
+        {
+            Assert.That(ScreenLauncherLayout.ClampInset(36f, 156f), Is.EqualTo(36f));
+            Assert.That(ScreenLauncherLayout.ClampInset(-10f, 156f), Is.EqualTo(0f));
+            Assert.That(ScreenLauncherLayout.ClampInset(100f, 156f), Is.EqualTo(78f), "여백이 버튼 절반을 넘으면 보이는 부분이 없어지는 데까지만 받습니다.");
+            Assert.That(ScreenLauncherLayout.ClampInset(float.NaN, 156f), Is.EqualTo(0f));
+            Assert.That(ScreenLauncherLayout.ClampInset(float.PositiveInfinity, 156f), Is.EqualTo(0f));
+            Assert.That(ScreenLauncherLayout.ClampInset(36f, 0f), Is.EqualTo(0f));
+            Assert.That(ScreenLauncherLayout.ClampInset(36f, float.NaN), Is.EqualTo(0f));
+            Assert.That(ScreenLauncherLayout.VisibleSize(156f, 100f), Is.EqualTo(0f));
+            Assert.That(ScreenLauncherLayout.VisibleSize(156f, -10f), Is.EqualTo(156f));
+        }
+
+        [Test]
+        public void VisiblePartSitsAtTheGapWhileTheImageHangsPastIt()
+        {
+            // 보이는 버튼(84)을 화면 끝에서 28에 두면 그림 사각형(156)의 간격은 28 - 36 = -8입니다(그림자 자리가 화면 밖으로 나감).
+            var visible = ScreenLauncherLayout.VisibleSize(156f, 36f);
+            var gap = ScreenLauncherLayout.ClampButtonGap(28f, 1920f, visible);
+            Assert.That(gap - ScreenLauncherLayout.ClampInset(36f, 156f), Is.EqualTo(-8f));
+            // 반대쪽 끝으로 끌면 보이는 버튼이 화면 안에 남는 데까지 갑니다.
+            Assert.That(ScreenLauncherLayout.ClampButtonGap(5000f, 1920f, visible), Is.EqualTo(1836f));
+        }
     }
 }

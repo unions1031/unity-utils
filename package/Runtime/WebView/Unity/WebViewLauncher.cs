@@ -90,6 +90,8 @@ namespace UnityUtils.WebView
         [SerializeField] private Sprite screenLauncherImage;
         [Tooltip("데스크톱 런처 그림을 쓸 때의 버튼 크기(캔버스 단위). 글자 버튼이면 쓰지 않습니다.")]
         [SerializeField] private Vector2 screenLauncherSize = new Vector2(180f, 64f);
+        [Tooltip("데스크톱 런처 그림의 가장자리에서 보이는 버튼까지의 투명 여백(캔버스 단위, 그림자·빛 번짐 자리). 버튼 자리·화면 안 가둠·누르는 영역을 보이는 부분으로 잡습니다. 글자 버튼이면 쓰지 않습니다.")]
+        [SerializeField, Min(0f)] private float screenLauncherImageInset;
 
         [Header("안 읽음 그림(비우면 표시 안 함, 평소 그림이 있을 때만 씀)")]
         [Tooltip("접힌 동안 새 내용이 오면 XR 런처에 보일 그림")]
@@ -260,6 +262,7 @@ namespace UnityUtils.WebView
 
         /// <summary>
         /// 데스크톱 런처 버튼이 화면 오른쪽·아래 끝에서 떨어진 간격(캔버스 단위)입니다. 버튼을 끌어 옮기면 바뀌고, 넣어서 자리를 정할 수도 있습니다.
+        /// 그림 여백(<see cref="ScreenLauncherImageInset"/>)을 넣었으면 그림 사각형이 아니라 보이는 버튼의 간격입니다.
         /// 넣은 값은 그대로 기억하고, 놓을 때마다 버튼이 화면 안에 남게 가둡니다(창을 다시 키우면 둔 자리로 돌아감). 수가 아닌 값은 0으로 놓습니다.
         /// 패널은 이 자리에서 화면 여백 안에 열립니다(화면이 패널과 여백보다 좁은 축은 기본 자리).
         /// 실행 중에만 기억합니다. 버튼과 패널이 오른쪽 아래 기준(패키지 프리팹·<see cref="CreateScreen"/>과 같은 기준점)일 때만 쓰이고, 읽는 값은 Awake 뒤에 맞습니다.
@@ -333,6 +336,23 @@ namespace UnityUtils.WebView
             set
             {
                 screenLauncherSize = value;
+                RefreshLauncherLook();
+            }
+        }
+
+        /// <summary>
+        /// 데스크톱 런처 그림의 가장자리에서 보이는 버튼까지의 투명 여백(캔버스 단위)입니다. 그림자나 빛 번짐이 버튼 둘레에 든 그림에 씁니다. 기본은 0입니다.
+        /// 넣으면 버튼 자리(<see cref="ScreenLauncherGap"/>)와 화면 안 가둠을 보이는 부분으로 잡아 여백은 화면 밖으로 나갈 수 있고, 여백은 클릭과 끌기를 받지 않습니다.
+        /// 누르는 영역은 여백을 뺀 사각형입니다(둥근 버튼이면 원을 둘러싼 사각형). 장면에서 이미지에 넣어 둔 raycastPadding이 있으면 거기에 더합니다.
+        /// 그림이 버튼 사각형을 꽉 채울 때(그림과 <see cref="ScreenLauncherSize"/>의 가로세로 비율이 같을 때)를 기준으로 하므로 비율을 맞춰 씁니다.
+        /// 축마다 <see cref="ScreenLauncherSize"/>의 절반까지만 쓰입니다. 그림을 쓸 때만 쓰이고, 켜진 뒤에 바꿔도 바로 적용됩니다.
+        /// </summary>
+        public float ScreenLauncherImageInset
+        {
+            get => screenLauncherImageInset;
+            set
+            {
+                screenLauncherImageInset = value;
                 RefreshLauncherLook();
             }
         }
@@ -877,6 +897,12 @@ namespace UnityUtils.WebView
                 launcherRoot.sizeDelta = screenLauncherSize;
             _lookSprite = _launcherImage != null ? sprite : null;
             UseSprite(_launcherImage, sprite);
+            if (!_world && _launcherImage != null)
+            {
+                // 그림 둘레의 투명 여백은 누르는 영역에서 뺍니다(왼쪽, 아래, 오른쪽, 위). 장면에서 넣어 둔 값에 더하므로 여백이 0이면 그 값 그대로입니다.
+                var inset = ScreenInset();
+                _launcherImage.raycastPadding = _plainLook.RaycastPadding + new Vector4(inset.x, inset.y, inset.x, inset.y);
+            }
             if (label != null)
                 label.enabled = false;
             if (_world)
@@ -894,6 +920,9 @@ namespace UnityUtils.WebView
             private readonly bool _preserveAspect;
             private readonly float _pixelsPerUnit;
             private readonly Color _color;
+            private readonly Vector4 _raycastPadding;
+
+            public Vector4 RaycastPadding => _raycastPadding;
 
             public PlainLook(Image image)
             {
@@ -907,6 +936,7 @@ namespace UnityUtils.WebView
                 _preserveAspect = image.preserveAspect;
                 _pixelsPerUnit = image.pixelsPerUnitMultiplier;
                 _color = image.color;
+                _raycastPadding = image.raycastPadding;
             }
 
             public void Restore()
@@ -918,6 +948,7 @@ namespace UnityUtils.WebView
                 _image.preserveAspect = _preserveAspect;
                 _image.pixelsPerUnitMultiplier = _pixelsPerUnit;
                 _image.color = _color;
+                _image.raycastPadding = _raycastPadding;
                 if (_rounded != null)
                     _rounded.enabled = _roundedOn;
             }
@@ -1086,11 +1117,13 @@ namespace UnityUtils.WebView
             panelRoot.sizeDelta = new Vector2(ScreenPanelSize.x, Mathf.Max(120f, height));
             if (!_screenGaps)
                 return;
-            var button = launcherRoot.sizeDelta;
+            // 간격과 화면 안 가둠은 보이는 버튼으로 계산하고, 그림 사각형은 여백만큼 바깥으로 둡니다.
+            var inset = ScreenInset();
+            var button = VisibleButtonSize();
             var gap = new Vector2(
                 ScreenLauncherLayout.ClampButtonGap(_launcherGap.x, _lastCanvasSize.x, button.x),
                 ScreenLauncherLayout.ClampButtonGap(_launcherGap.y, _lastCanvasSize.y, button.y));
-            SetGap(launcherRoot, gap);
+            SetGap(launcherRoot, gap - inset);
             var panelSize = panelRoot.sizeDelta;
             SetGap(panelRoot, new Vector2(
                 ScreenLauncherLayout.PanelGap(_panelRestGap.x + gap.x - _launcherRestGap.x, _lastCanvasSize.x, panelSize.x, _panelRestGap.x, _panelRestGap.x),
@@ -1112,6 +1145,28 @@ namespace UnityUtils.WebView
             if (_dragHandle == null)
                 _dragHandle = launcherButton.gameObject.AddComponent<LauncherDragHandle>();
             _dragHandle.enabled = screenLauncherDraggable;
+        }
+
+        // 그림을 쓰는 데스크톱 버튼의 축별 투명 여백입니다. 글자 버튼이나 XR 런처면 0입니다.
+        private Vector2 ScreenInset()
+        {
+            if (_world || _lookSprite == null)
+                return Vector2.zero;
+            var size = launcherRoot.sizeDelta;
+            return new Vector2(
+                ScreenLauncherLayout.ClampInset(screenLauncherImageInset, size.x),
+                ScreenLauncherLayout.ClampInset(screenLauncherImageInset, size.y));
+        }
+
+        // 간격과 화면 안 가둠에 쓰는, 보이는 버튼의 크기입니다(여백이 없으면 사각형 그대로).
+        private Vector2 VisibleButtonSize()
+        {
+            var size = launcherRoot.sizeDelta;
+            if (_world || _lookSprite == null)
+                return size;
+            return new Vector2(
+                ScreenLauncherLayout.VisibleSize(size.x, screenLauncherImageInset),
+                ScreenLauncherLayout.VisibleSize(size.y, screenLauncherImageInset));
         }
 
         private static bool IsBottomRight(RectTransform rect)
@@ -1141,7 +1196,7 @@ namespace UnityUtils.WebView
             if (!_ready || _world || !_screenGaps || !screenLauncherDraggable)
                 return false;
             _draggingLauncher = true;
-            _dragStartGap = GapOf(launcherRoot);
+            _dragStartGap = GapOf(launcherRoot) + ScreenInset();
             return true;
         }
 
@@ -1152,7 +1207,7 @@ namespace UnityUtils.WebView
                 return;
             var scale = CanvasScale();
             var canvas = CanvasSize();
-            var button = launcherRoot.sizeDelta;
+            var button = VisibleButtonSize();
             _launcherGap = new Vector2(
                 ScreenLauncherLayout.ClampButtonGap(ScreenLauncherLayout.DraggedGap(_dragStartGap.x, pointerMove.x, scale, true), canvas.x, button.x),
                 ScreenLauncherLayout.ClampButtonGap(ScreenLauncherLayout.DraggedGap(_dragStartGap.y, pointerMove.y, scale, false), canvas.y, button.y));

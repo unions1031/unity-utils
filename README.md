@@ -41,18 +41,18 @@ PC VR, PC 데스크톱, Quest에서 같은 코드로 웹뷰를 띄우고, 웹 �
 패키지 이름은 `com.unions1031.unity-utils`입니다. Package Manager → `+` → **Add package from git URL**에 다음 주소를 넣습니다.
 
 ```
-https://github.com/unions1031/unity-utils.git?path=/package#v0.3.1
+https://github.com/unions1031/unity-utils.git?path=/package#v0.4.0
 ```
 
 - `?path=/package`는 저장소에서 패키지 폴더만 받으라는 뜻입니다. 개발 프로젝트·문서·도구는 받지 않습니다.
-- `#v0.3.1`은 버전 태그입니다. 새 버전으로 올릴 때는 태그만 바꿉니다. 버전별 변경은 [package/CHANGELOG.md](package/CHANGELOG.md)에 있습니다.
+- `#v0.4.0`은 버전 태그입니다. 새 버전으로 올릴 때는 태그만 바꿉니다. 버전별 변경은 [package/CHANGELOG.md](package/CHANGELOG.md)에 있습니다.
 - 의존성(UnityWebRequest 모듈, Newtonsoft Json)은 자동으로 들어옵니다.
 - 저장소는 공개라 GitHub 계정 없이 받습니다. Unity는 PC에 설치된 git으로 받으므로 git이 있어야 합니다.
 
 `Packages/manifest.json`에 직접 적어도 됩니다.
 
 ```json
-"com.unions1031.unity-utils": "https://github.com/unions1031/unity-utils.git?path=/package#v0.3.1"
+"com.unions1031.unity-utils": "https://github.com/unions1031/unity-utils.git?path=/package#v0.4.0"
 ```
 
 설치 뒤에 필요한 것은 쓰는 기능에 따라 다릅니다.
@@ -143,7 +143,7 @@ VR 배치를 다른 방식으로 바꾸는 선택 값이 있습니다(기본은 
 - **Launcher Follow**를 View Locked로 하면 런처가 늘 머리 기준 같은 자리(시야 고정)에 있습니다.
 - **Align Panel To Launcher**를 켜면 패널이 런처의 보이는 바깥 끝에 패널 바깥 끝을 맞춘 각도로 열립니다.
 - `PanelRecallButton`의 **Placement**를 Launcher Side Center로 하면 불러오기 버튼이 시야 가운데 높이, 런처 쪽에 머리에 고정되어 뜹니다.
-- 런처·불러오기 버튼에 그림을 넣을 수 있습니다(**Launcher Image**·**Screen Launcher Image**·불러오기 **Image**). 둥근 그림처럼 일부만 보이는 그림이면 **Launcher Visible Ratio**(보이는 폭 비율)를 맞추면 끝 맞춤 계산에 쓰입니다. 데스크톱에서 그림을 쓸 때의 버튼 크기는 **Screen Launcher Size**입니다(글자 버튼은 장면의 버튼 크기 그대로).
+- 런처·불러오기 버튼에 그림을 넣을 수 있습니다(**Launcher Image**·**Screen Launcher Image**·불러오기 **Image**). 둥근 그림처럼 일부만 보이는 그림이면 **Launcher Visible Ratio**(보이는 폭 비율)를 맞추면 끝 맞춤 계산에 쓰입니다. 데스크톱에서 그림을 쓸 때의 버튼 크기는 **Screen Launcher Size**입니다(글자 버튼은 장면의 버튼 크기 그대로). 그림자나 빛 번짐처럼 버튼 둘레에 투명 여백이 든 데스크톱 그림이면 **Screen Launcher Image Inset**(그림 가장자리에서 보이는 버튼까지, 캔버스 단위)을 넣습니다. 그러면 버튼 자리와 화면 안 가둠을 보이는 부분으로 잡고(여백은 화면 밖으로 나갈 수 있음), 여백은 클릭과 끌기를 받지 않습니다(누르는 영역은 여백을 뺀 사각형). 예를 들어 156×156 그림 안에 지름 84인 원이 있으면 36입니다. 그림과 **Screen Launcher Size**의 가로세로 비율이 같을 때를 기준으로 합니다.
 
 가상 키보드는 입력칸 값을 Unity로 받지 않고 포커스 여부와 종류만 받습니다. 비밀번호 칸은 영문으로 바꿉니다. 숫자 칸(`type=number`), `contenteditable`, 다른 출처의 iframe 안 입력칸은 아직 대상이 아닙니다. 바깥 누름은 XRI 입력 모듈로 알아냅니다.
 

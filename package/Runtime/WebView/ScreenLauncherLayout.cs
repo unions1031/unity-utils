@@ -24,6 +24,26 @@ namespace UnityUtils.WebView
         }
 
         /// <summary>
+        /// 버튼 그림 둘레의 투명 여백(그림자·빛 번짐 자리)을 0 ~ 그 축 그림 크기의 절반으로 가둡니다.
+        /// 수가 아니거나 끝없는 값, 크기를 모를 때(0 이하이거나 수가 아님)는 0입니다.
+        /// </summary>
+        public static float ClampInset(float inset, float size)
+        {
+            if (float.IsNaN(inset) || float.IsInfinity(inset) || !(size > 0f) || float.IsInfinity(size))
+                return 0f;
+            return Math.Max(0f, Math.Min(inset, size / 2f));
+        }
+
+        /// <summary>
+        /// 그림 크기 <paramref name="size"/>에서 양쪽 투명 여백(<paramref name="inset"/>)을 뺀, 보이는 버튼의 크기입니다.
+        /// 버튼 자리와 화면 안 가둠은 이 크기로 계산합니다.
+        /// </summary>
+        public static float VisibleSize(float size, float inset)
+        {
+            return size - 2f * ClampInset(inset, size);
+        }
+
+        /// <summary>
         /// 패널을 버튼 자리(<paramref name="buttonGap"/>)에서 열되 화면 밖으로 나가지 않게
         /// <paramref name="nearMargin"/> ~ (화면 - 패널 - <paramref name="farMargin"/>)으로 가둡니다.
         /// 화면이 패널과 두 여백보다 작으면(크기를 모를 때 포함) <paramref name="nearMargin"/>입니다. 패널 크기는 바꾸지 않습니다.
