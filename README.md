@@ -41,18 +41,18 @@ PC VR, PC 데스크톱, Quest에서 같은 코드로 웹뷰를 띄우고, 웹 �
 패키지 이름은 `com.unions1031.unity-utils`입니다. Package Manager → `+` → **Add package from git URL**에 다음 주소를 넣습니다.
 
 ```
-https://github.com/unions1031/unity-utils.git?path=/package#v0.3.0
+https://github.com/unions1031/unity-utils.git?path=/package#v0.3.1
 ```
 
 - `?path=/package`는 저장소에서 패키지 폴더만 받으라는 뜻입니다. 개발 프로젝트·문서·도구는 받지 않습니다.
-- `#v0.3.0`은 버전 태그입니다. 새 버전으로 올릴 때는 태그만 바꿉니다. 버전별 변경은 [package/CHANGELOG.md](package/CHANGELOG.md)에 있습니다.
+- `#v0.3.1`은 버전 태그입니다. 새 버전으로 올릴 때는 태그만 바꿉니다. 버전별 변경은 [package/CHANGELOG.md](package/CHANGELOG.md)에 있습니다.
 - 의존성(UnityWebRequest 모듈, Newtonsoft Json)은 자동으로 들어옵니다.
-- 저장소가 비공개인 동안은 받는 PC에 저장소 권한이 있는 GitHub 계정의 git 자격 증명(SSH 키나 자격 증명 관리자)이 있어야 합니다. Unity는 PC의 git으로 받습니다.
+- 저장소는 공개라 GitHub 계정 없이 받습니다. Unity는 PC에 설치된 git으로 받으므로 git이 있어야 합니다.
 
 `Packages/manifest.json`에 직접 적어도 됩니다.
 
 ```json
-"com.unions1031.unity-utils": "https://github.com/unions1031/unity-utils.git?path=/package#v0.3.0"
+"com.unions1031.unity-utils": "https://github.com/unions1031/unity-utils.git?path=/package#v0.3.1"
 ```
 
 설치 뒤에 필요한 것은 쓰는 기능에 따라 다릅니다.
@@ -263,7 +263,7 @@ await api.DeleteAsync("items/1");
 | `voice-runtime-android-arm64` | Quest·Android 빌드 |
 | `voice-model-ko` | 모든 플랫폼(약 266MB, 빌드에 StreamingAssets로 들어감) |
 
-팩은 [GitHub Release](https://github.com/unions1031/unity-utils/releases)의 `voice-packs-<날짜>` 태그에서 받습니다. 받을 팩, 설치, 앱 저장소의 `.gitignore`, 설치 확인은 [docs/voice-setup.md](docs/voice-setup.md)에 있습니다.
+팩은 GitHub Release [`voice-packs-2026.12.02`](https://github.com/unions1031/unity-utils/releases/tag/voice-packs-2026.12.02)에서 받습니다. zip마다의 받기 링크와 SHA-256, 설치, 앱 저장소의 `.gitignore`, 설치 확인은 [docs/voice-setup.md](docs/voice-setup.md)에 있습니다.
 
 메뉴 **UnityUtils → Voice → 팩 설치(zip 파일)** 로 받은 zip을 고르거나, **팩 받기(주소)** 에 Release 주소를 넣습니다. 설치는 zip을 풀어 `manifest.json`의 크기·SHA-256을 모두 확인한 뒤에만 하고, 런타임은 `Assets/UnityUtilsVoice/Plugins/<플랫폼>`, 모델은 `Assets/StreamingAssets/UnityUtilsVoice/voice-model-ko`에 둡니다. 팩을 만들고 올리는 순서는 [docs/voice-release.md](docs/voice-release.md)에 있습니다.
 
@@ -294,7 +294,7 @@ voice.Speak("안녕하세요.");
 
 ### 라이선스 주의
 
-합성 모델 Supertonic 3는 BigScience **OpenRAIL-M**입니다(MIT 아님). 앱은 모델 라이선스의 사용 제한 조항을 사용자에게 전하고, 읽기 소리가 AI로 합성한 음성임을 알려야 합니다. 자세한 고지는 `package/THIRD_PARTY_NOTICES.md`와 모델 팩의 `licenses/`에 있습니다.
+합성 모델 Supertonic 3는 BigScience **OpenRAIL-M**입니다(MIT 아님). 모델 팩을 넣어 배포하는 앱은 읽기 소리가 AI로 합성한 음성임을 알리고, 이용 약관에 모델의 사용 제한(사칭, 기계가 만든 것임을 숨기기, 의료 조언 등 13가지 금지)을 넣고, 라이선스 원문을 함께 줘야 합니다. 할 일과 금지 용도 목록은 [docs/voice-setup.md](docs/voice-setup.md) 7절, 고지 원문은 `package/THIRD_PARTY_NOTICES.md`와 모델 팩의 `licenses/`에 있습니다.
 
 ## 11. 플랫폼별 주의
 

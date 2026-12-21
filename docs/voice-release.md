@@ -66,6 +66,6 @@ python3 tools/make-voice-pack.py tools/voice-packs/runtime-android-arm64.json --
 1. GitHub에서 태그(예: `voice-packs-2026.12.02`)로 Release를 만들고 네 zip을 올립니다. 모델 zip은 GitHub Release 파일 한도(2GB) 안입니다.
 2. Release 설명에 위 표(크기, SHA-256)와 라이선스 고지를 붙입니다.
 3. 받는 쪽은 창의 "zip SHA-256" 칸에 Release 설명의 값을 넣어야 받는 곳까지 확인됩니다. zip 안 매니페스트 확인만으로는 손상만 잡습니다.
-4. Release는 https://github.com/unions1031/unity-utils/releases 에 올립니다. 받는 쪽 주소는 `https://github.com/unions1031/unity-utils/releases/download/<태그>/<zip 이름>` 꼴이고, 에디터 메뉴 `UnityUtils/Voice/팩 받기(주소)`에 넣으면 받고 확인한 뒤 설치합니다. 저장소가 비공개인 동안은 로그인 없이 받을 수 없어 브라우저로 받아 zip 파일로 설치합니다. 패키지 코드에는 기본 주소를 넣지 않았습니다.
+4. Release는 https://github.com/unions1031/unity-utils/releases 에 올립니다. 받는 쪽 주소는 `https://github.com/unions1031/unity-utils/releases/download/<태그>/<zip 이름>` 꼴이고, 에디터 메뉴 `UnityUtils/Voice/팩 받기(주소)`에 넣으면 받고 확인한 뒤 설치합니다. 패키지 코드에는 기본 주소를 넣지 않았습니다. 2026-12-21에 `voice-packs-2026.12.02`를 올렸습니다(3절 표의 zip과 같은 값, 같은 원본으로 다시 만들어 SHA-256이 모두 같음을 확인).
 5. 앱 개발자용 설치 안내는 [voice-setup.md](voice-setup.md)입니다. 새 태그를 올리면 그 문서의 예와 README의 태그 이름이 맞는지 봅니다.
 6. Release에는 이 문서 3절 표의 zip(같은 원본에서 만든 값)을 올립니다. 2026-12-13 Windows에서 만든 zip은 크기는 같고 SHA-256이 달랐습니다(zip 항목의 만든 OS 표시 차이로 추정, 확인 안 함). 여러 PC에서 만든 zip을 섞어 올리지 않습니다.
