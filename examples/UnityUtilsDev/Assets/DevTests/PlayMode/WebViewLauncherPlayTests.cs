@@ -261,11 +261,51 @@ namespace UnityUtils.DevTests
         }
 
         [UnityTest]
+        public IEnumerator ScreenLauncherIsFixedByDefault()
+        {
+            var launcher = WebViewLauncher.CreateScreen();
+            _root = launcher.gameObject;
+            launcher.Panel.OpenOnStart = false;
+            var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
+            var rect = (RectTransform)button.transform;
+            // 버튼의 부모가 끌기를 받는 장면(스크롤 영역 안의 버튼)을 흉내 냅니다.
+            _root.AddComponent<ScrollRect>();
+            yield return null;
+            AssumeRoom(400f, 100f);
+
+            // 끌기는 켠 앱에서만 됩니다. 기본은 오른쪽 아래 고정이고 클릭만 받습니다.
+            Assert.That(launcher.ScreenLauncherDraggable, Is.False);
+            var handle = button.GetComponent<LauncherDragHandle>();
+            Assert.That(handle == null || !handle.enabled, Is.True, "끌기 부품이 끌기 알림을 가로채지 않습니다.");
+            Assert.That(ExecuteEvents.GetEventHandler<IDragHandler>(button.gameObject), Is.SameAs(_root), "끌기 알림은 예전처럼 부모가 받습니다.");
+            var pointer = Drag(button, new Vector2(500f, 300f), new Vector2(-200f, 200f));
+            Assert.That(pointer.eligibleForClick, Is.True, "클릭을 막지 않습니다.");
+            Send(button, ExecuteEvents.pointerUpHandler, pointer);
+            Send(button, ExecuteEvents.endDragHandler, pointer);
+            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(-28f, 28f)), "버튼은 제자리입니다.");
+            Assert.That(launcher.ScreenLauncherGap, Is.EqualTo(new Vector2(28f, 28f)));
+            button.onClick.Invoke();
+            Assert.That(launcher.IsOpen, Is.True);
+            launcher.Minimize();
+            yield return null;
+
+            // 켜면 그때부터 끌립니다.
+            launcher.ScreenLauncherDraggable = true;
+            Assert.That(ExecuteEvents.GetEventHandler<IDragHandler>(button.gameObject), Is.SameAs(button.gameObject));
+            var scale = _root.GetComponent<Canvas>().scaleFactor;
+            var moved = Drag(button, new Vector2(500f, 300f), new Vector2(-100f, 0f) * scale);
+            Send(button, ExecuteEvents.pointerUpHandler, moved);
+            Send(button, ExecuteEvents.endDragHandler, moved);
+            AssertNear2(rect.anchoredPosition, new Vector2(-128f, 28f));
+        }
+
+        [UnityTest]
         public IEnumerator ScreenLauncherDragMovesButtonAndPanelOpensThere()
         {
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var normal = NewSprite();
             var badge = NewSprite();
             launcher.ScreenLauncherImage = normal;
@@ -332,6 +372,7 @@ namespace UnityUtils.DevTests
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
             var rect = (RectTransform)button.transform;
             yield return null;
@@ -371,6 +412,7 @@ namespace UnityUtils.DevTests
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var area = (RectTransform)_root.transform.Find("Panel");
             var rect = (RectTransform)_root.transform.Find("Launcher Button");
             yield return null;
@@ -423,6 +465,7 @@ namespace UnityUtils.DevTests
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
             var rect = (RectTransform)button.transform;
             yield return null;
@@ -480,6 +523,7 @@ namespace UnityUtils.DevTests
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
             var rect = (RectTransform)button.transform;
             yield return null;
@@ -513,6 +557,7 @@ namespace UnityUtils.DevTests
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
             yield return null;
 
@@ -540,6 +585,7 @@ namespace UnityUtils.DevTests
             var launcher = WebViewLauncher.CreateScreen();
             _root = launcher.gameObject;
             launcher.Panel.OpenOnStart = false;
+            launcher.ScreenLauncherDraggable = true;
             var button = _root.transform.Find("Launcher Button").GetComponent<Button>();
             var rect = (RectTransform)button.transform;
             yield return null;

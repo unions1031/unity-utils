@@ -13,7 +13,7 @@ namespace UnityUtils.WebView
     /// 런처 각도는 기기 화각에 맞춰 축마다 같은 비율 자리로 옮깁니다(<see cref="LauncherFov"/>).
     /// 누르면 패널(50×75cm, 웹 608×928)이 시선 오른쪽 앞 1.1m에 런처 자리에서 커지며 열리고, 열린 뒤에는 그 자리에 머뭅니다.</para>
     /// <para>데스크톱(화면 캔버스): 오른쪽 아래 플로팅 버튼(또는 <see cref="LauncherHotkey"/>의 T 키)을 누르면 같은 자리에 390×680 패널이 열립니다.
-    /// 버튼은 끌어 옮길 수 있고(<see cref="ScreenLauncherGap"/>), 패널은 옮긴 자리에서 화면 안에 열립니다.</para>
+    /// 버튼은 기본으로 그 자리에 고정이고, <see cref="ScreenLauncherDraggable"/>을 켜면 끌어 옮길 수 있습니다(<see cref="ScreenLauncherGap"/>). 패널은 버튼 자리에서 화면 안에 열립니다.</para>
     /// <para>웹 페이지의 close 명령은 패널을 런처로 최소화합니다. 웹뷰는 끄지 않아 다시 열면 같은 페이지입니다.
     /// XR 닫기 버튼(<see cref="PanelCloseButton"/>)과 불러오기 버튼(<see cref="PanelRecallButton"/>)은 따로 붙는 부품이라 지워도 됩니다.</para>
     /// </summary>
@@ -51,8 +51,8 @@ namespace UnityUtils.WebView
         [SerializeField] private bool minimizeOnPause;
         [Tooltip("데스크톱 패널이 열려 있는 동안 마우스 커서를 보이고 잠금을 풉니다. 최소화·닫을 때 원래대로 돌립니다.")]
         [SerializeField] private bool manageDesktopCursor;
-        [Tooltip("데스크톱 런처 버튼을 끌어 옮길 수 있게 합니다. 옮긴 자리는 실행 중에만 기억합니다.")]
-        [SerializeField] private bool screenLauncherDraggable = true;
+        [Tooltip("데스크톱 런처 버튼을 끌어 옮길 수 있게 합니다. 기본은 꺼져 있어 버튼이 제자리에 고정입니다. 옮긴 자리는 실행 중에만 기억합니다.")]
+        [SerializeField] private bool screenLauncherDraggable;
 
         [Header("XR 배치(m, 도)")]
         [SerializeField] private float launcherDistance = 0.8f;
@@ -243,8 +243,9 @@ namespace UnityUtils.WebView
         }
 
         /// <summary>
-        /// true(기본)면 데스크톱 런처 버튼을 끌어 옮길 수 있습니다. 끄면 버튼의 끌기 부품(<see cref="LauncherDragHandle"/>)도 꺼서
-        /// 끌기 알림이 예전처럼 부모(스크롤 영역 등)로 갑니다. 끄는 도중에 끄면 그 끌기는 거기서 끝납니다.
+        /// true면 데스크톱 런처 버튼을 끌어 옮길 수 있습니다. 기본은 false이고 버튼은 제자리에 고정되어 클릭만 받습니다.
+        /// 버튼을 옮길 수 있어야 하는 앱만 켭니다. 꺼져 있으면 버튼의 끌기 부품(<see cref="LauncherDragHandle"/>)도 꺼져
+        /// 끌기 알림이 부모(스크롤 영역 등)로 갑니다. 끄는 도중에 끄면 그 끌기는 거기서 끝납니다.
         /// </summary>
         public bool ScreenLauncherDraggable
         {

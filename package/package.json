@@ -1,6 +1,6 @@
 {
   "name": "com.unions1031.unity-utils",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "displayName": "Unity Utils",
   "description": "PC VR, PC 데스크톱, Quest용 범용 유틸(웹뷰, 브리지, HTTP, 음성).",
   "unity": "6000.0",
